@@ -30,6 +30,8 @@ webdriver-manager>=4.0,<5
 streamlit>=1.43,<2
 pydeck>=0.8.0,<1
 # ===========================
+# CPU 전용 torch (배포 서버에서 대용량 GPU 빌드 설치 방지)
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
-torchvision
-pysqlite3-binary
+# Streamlit Cloud(Linux)의 오래된 sqlite 대체용, Windows에는 배포판 없음
+pysqlite3-binary; sys_platform == "linux"

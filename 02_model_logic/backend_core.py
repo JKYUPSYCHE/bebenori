@@ -53,7 +53,8 @@ load_dotenv(_PROJECT_DIR / ".env")
 
 # 상수 설정
 EMBED_MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
-LLM_MODEL_NAME = "gpt-4o-mini"
+# 데모 배포: OpenAI 호환 API(Gemini 등)로 바꿀 수 있게 환경 변수로 덮어씀
+LLM_MODEL_NAME = os.environ.get("LLM_MODEL_NAME", "gpt-4o-mini")
 CHROMA_COLLECTION = "bebenori_v5"
 INDEX_MANIFEST_NAME = "index_manifest.json"
 NEAR_QUERY_TOKENS = ("근처", "주변", "인근", "가까운", "도보")
@@ -945,7 +946,12 @@ def _finalize_evidence_entries(entries: list[dict]) -> list[dict]:
 
 def get_llm_chain():
     api_key = os.environ.get("OPENAI_API_KEY", "")
-    llm = ChatOpenAI(model=LLM_MODEL_NAME, temperature=0.72, api_key=api_key or None)
+    llm = ChatOpenAI(
+        model=LLM_MODEL_NAME,
+        temperature=0.72,
+        api_key=api_key or None,
+        base_url=os.environ.get("OPENAI_BASE_URL") or None,
+    )
     
     # ⭐️ SYSTEM_PROMPT 사용
     prompt = ChatPromptTemplate.from_messages([
