@@ -33,6 +33,8 @@ try:
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 except: pass
 
+st.info("🧪 데모 버전이에요 · 무료 API를 사용해 응답이 느리거나 실패할 수 있어요 · 리뷰는 일부만 공개돼 있어요")
+
 @st.cache_resource(show_spinner=False)
 def init_all_systems():
     df = load_places()
